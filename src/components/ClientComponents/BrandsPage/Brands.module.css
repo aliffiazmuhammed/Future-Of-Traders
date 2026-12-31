@@ -33,8 +33,8 @@
     position: absolute;
     font-size: 5rem;
     font-weight: 900;
-    color: rgba(212, 175, 55, 0.2);
-    /* Gold with low opacity */
+    color: rgba(212, 175, 55, 0.8);
+    /* Gold, strong enough to read on the light background */
     z-index: 1;
     font-family: 'Montserrat', sans-serif;
     text-transform: uppercase;
@@ -653,5 +653,80 @@
 @media (max-width: 520px) {
     .teamGrid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Intro header and copy for brands with a tagline */
+.brandHeader {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.brandHeader .brandTitleLarge {
+    margin-bottom: 0.75rem;
+}
+
+.brandEyebrow {
+    color: #D4AF37;
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.brandTagline {
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.brandText p:last-of-type {
+    margin-bottom: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Matches the logo artwork, so the uncropped logo has no visible bars */
+.fotcareFrame {
+    background: #102342;
+}
+
+/* Stacked layout: centred reading column; FOT Care also shows its picture first */
+@media (max-width: 900px) {
+    .brandHeader {
+        margin-bottom: 2rem;
+    }
+
+    .fotcareContent {
+        gap: 2.5rem;
+    }
+
+    .fotcareMedia {
+        order: -1;
+        margin-top: 0;
+        max-width: 640px;
+    }
+
+    .fotcareFrame {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .brandText {
+        max-width: 640px;
+    }
+}
+
+@media (max-width: 768px) {
+    .brandEyebrow {
+        font-size: 0.8rem;
+    }
+
+    .brandTagline {
+        font-size: 1.1rem;
+    }
+
+    .brandText {
+        font-size: 1rem;
     }
 }

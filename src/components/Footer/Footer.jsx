@@ -35,9 +35,10 @@ const Footer = () => {
                     <div className={styles.column}>
                         <h3 className={styles.colTitle}>Our Brands</h3>
                         <ul className={styles.linkList}>
-                            <li><span className={styles.brandItem}>Asmak</span></li>
-                            <li><span className={styles.brandItem}>FOT FIX</span></li>
-                            <li><span className={styles.brandItem}>Standby Hub</span></li>
+                            <li><Link href="/brands#asmak">Asmak</Link></li>
+                            <li><Link href="/brands#fot-fix">FOT FIX</Link></li>
+                            <li><Link href="/brands#standby-hub">Standby Hub</Link></li>
+                            <li><Link href="/brands#fot-care">FOT Care</Link></li>
                         </ul>
                     </div>
 

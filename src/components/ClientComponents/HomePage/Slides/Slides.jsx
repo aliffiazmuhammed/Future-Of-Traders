@@ -5,7 +5,7 @@ import Image from "next/image";
 import styles from "./Slides.module.css";
 
 const slides = [
-    { src: "/seafood2.jpg", alt: "Seafood 1", caption: "Signature in-house flavors" },
+    { src: "/medical-tourism-slide.jpg", alt: "Stethoscope and model aeroplane on a world map", caption: "Care Beyond Borders" },
     { src: "/carmat.jpg", alt: "Car Mat", caption: "Precision Quality" },
     { src: "/spareparts.jpg", alt: "Spare Parts", caption: "Premium Hub" },
     { src: "/seafood1.jpg", alt: "Seafood 2", caption: "Fresh Daily Catch" }

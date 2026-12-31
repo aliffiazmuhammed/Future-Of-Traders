@@ -31,10 +31,10 @@ const fotcareImages = [
 ];
 
 const fotcareTeam = [
-    { name: "Shefi Abdulkader Kappungal", role: "Operations Director", src: "/fotcare/shefi.jpg" },
-    { name: "Muhammed Nisar K", role: "Sales and Marketing Director", src: "/fotcare/nisar.jpg" },
-    { name: "Dr. Muhammad Ali", role: "Medical Relation Director", src: "/fotcare/muhammad-ali.jpg" },
-    { name: "Abdulkader Kappungal", role: "Marketing Head, India", src: "/fotcare/abdulkader.jpg" }
+    { name: "Shefi Abdulkader Kappungal", role: "Operations Director", src: "/fotcare/shefi-kappungal.jpg" },
+    { name: "Muhammed Nisar K", role: "Sales and Marketing Director", src: "/fotcare/muhammed-nisar.jpg" },
+    { name: "Dr. Muhammad Ali", role: "Medical Relation Director", src: "/fotcare/dr-muhammad-ali.jpg" },
+    { name: "Abdulkader Kappungal", role: "Marketing Head, India", src: "/fotcare/abdulkader-kappungal.jpg" }
 ];
 
 const containerVariants = {
@@ -93,7 +93,7 @@ export default function BrandsClient() {
     // Transforms for Stack Effect
     // Text scales down from large to small (no enlarging)
     const textScale = useTransform(scrollYProgress, [0, 1], [5, 1]);
-    const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
+    const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.75]);
 
     // Cards converge to center
     // Card 1: From Left
@@ -270,7 +270,7 @@ export default function BrandsClient() {
                         onClick={() => handleStackClick('fotcare', scrollToFotcare)}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <Image src="/fotcare/logo.jpg" alt="FOT Care" fill style={{ objectFit: 'cover' }} />
+                        <Image src="/fotcare/medical-tourism.jpg" alt="FOT Care medical tourism" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
                 </div>
             </div>
@@ -278,7 +278,7 @@ export default function BrandsClient() {
 
 
             {/* Asmak Showcase Section */}
-            <div ref={asmakRef} className={styles.brandShowcase}>
+            <div id="asmak" ref={asmakRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -395,7 +395,7 @@ export default function BrandsClient() {
             </div>
 
             {/* FOT FIX Showcase Section */}
-            <div ref={fotmatRef} className={styles.brandShowcase}>
+            <div id="fot-fix" ref={fotmatRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -403,12 +403,14 @@ export default function BrandsClient() {
                     transition={{ duration: 0.8 }}
                     className={styles.premiumShowcase}
                 >
-                    <h2 className={styles.brandTitleLarge}>FOT FIX</h2>
-                    <p style={{ letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '-0.5rem' }}>Automotive Essentials</p>
-                    <p style={{ fontStyle: 'italic', fontSize: '1.25rem' }}>Precision. Refined</p>
+                    <header className={styles.brandHeader}>
+                        <h2 className={styles.brandTitleLarge}>FOT FIX</h2>
+                        <p className={styles.brandEyebrow}>Automotive Essentials</p>
+                        <p className={styles.brandTagline}>Precision. Refined</p>
+                    </header>
 
                     <div className={styles.showcaseContent}>
-                        <div className={styles.showcaseText}>
+                        <div className={`${styles.showcaseText} ${styles.brandText}`}>
                             {[
                                 "FOT FIX, a division of FOT Group, is dedicated to delivering quality automotive essentials with a commitment to precision, performance, and reliability.",
                                 "From engine oils and filters to automotive mats and essential vehicle components, we offer thoughtfully selected solutions designed to meet the demands of modern mobility.",
@@ -461,7 +463,7 @@ export default function BrandsClient() {
 
             {/* Standby Hub Showcase Section */}
             {/* Standby Hub Showcase Section */}
-            <div ref={standbyRef} className={styles.brandShowcase}>
+            <div id="standby-hub" ref={standbyRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -491,6 +493,11 @@ export default function BrandsClient() {
                                     dangerouslySetInnerHTML={{ __html: text.replace("Standby Hub", "<strong>Standby Hub</strong>") }}
                                 />
                             ))}
+
+                            <div className={styles.locationBox}>
+                                <span>🌐 Website: </span>
+                                <a href="https://standbyhub.com" target="_blank" rel="noopener noreferrer">standbyhub.com ↗</a>
+                            </div>
                         </div>
 
                         <div className={styles.showcaseImage}>
@@ -549,7 +556,7 @@ export default function BrandsClient() {
             </div>
 
             {/* FOT Care Showcase Section */}
-            <div ref={fotcareRef} className={styles.brandShowcase}>
+            <div id="fot-care" ref={fotcareRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -557,12 +564,14 @@ export default function BrandsClient() {
                     transition={{ duration: 0.8 }}
                     className={styles.premiumShowcase}
                 >
-                    <h2 className={styles.brandTitleLarge}>FOT CARE</h2>
-                    <p style={{ letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '-0.5rem' }}>Care Beyond Borders</p>
-                    <p style={{ fontStyle: 'italic', fontSize: '1.25rem' }}>A Trusted Connection to Exceptional Healthcare.</p>
+                    <header className={styles.brandHeader}>
+                        <h2 className={styles.brandTitleLarge}>FOT CARE</h2>
+                        <p className={styles.brandEyebrow}>Care Beyond Borders</p>
+                        <p className={styles.brandTagline}>A Trusted Connection to Exceptional Healthcare.</p>
+                    </header>
 
-                    <div className={styles.showcaseContent}>
-                        <div className={styles.showcaseText}>
+                    <div className={`${styles.showcaseContent} ${styles.fotcareContent}`}>
+                        <div className={`${styles.showcaseText} ${styles.brandText}`}>
                             {[
                                 "At FOT Care, we believe that access to quality healthcare begins with the right connection.",
                                 "As a distinguished medical tourism and healthcare facilitation division of FOT Group, we are committed to connecting individuals and families with reputed hospitals, accomplished medical specialists, and trusted healthcare institutions across India.",
@@ -583,10 +592,15 @@ export default function BrandsClient() {
                                     dangerouslySetInnerHTML={{ __html: text.replace("FOT Care", "<strong>FOT Care</strong>") }}
                                 />
                             ))}
+
+                            <div className={styles.locationBox}>
+                                <span>🌐 Website: </span>
+                                <a href="https://fotcareglobal.com" target="_blank" rel="noopener noreferrer">fotcareglobal.com ↗</a>
+                            </div>
                         </div>
 
-                        <div className={styles.showcaseImage}>
-                            <div className={styles.imageFrame}>
+                        <div className={`${styles.showcaseImage} ${styles.fotcareMedia}`}>
+                            <div className={`${styles.imageFrame} ${styles.fotcareFrame}`}>
                                 <AnimatePresence mode="wait">
                                     <motion.div
                                         key={currentFotcareImageIndex}
@@ -600,7 +614,7 @@ export default function BrandsClient() {
                                             src={fotcareImages[currentFotcareImageIndex]}
                                             alt="FOT Care"
                                             fill
-                                            style={{ objectFit: 'cover' }}
+                                            style={{ objectFit: fotcareImages[currentFotcareImageIndex].endsWith('logo.jpg') ? 'contain' : 'cover' }}
                                         />
                                     </motion.div>
                                 </AnimatePresence>
