@@ -26,7 +26,7 @@ const standbyImages = [
 ];
 
 const fotcareImages = [
-    "/fotcare/logo.jpg",
+    "/fotcare/care-logo.jpg",
     "/travel.jpg"
 ];
 
@@ -601,24 +601,31 @@ export default function BrandsClient() {
 
                         <div className={`${styles.showcaseImage} ${styles.fotcareMedia}`}>
                             <div className={`${styles.imageFrame} ${styles.fotcareFrame}`}>
-                                <AnimatePresence mode="wait">
-                                    <motion.div
-                                        key={currentFotcareImageIndex}
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        transition={{ duration: 1 }}
-                                        style={{ position: 'absolute', width: '100%', height: '100%' }}
-                                    >
-                                        <Image
-                                            src={fotcareImages[currentFotcareImageIndex]}
-                                            alt="FOT Care"
-                                            fill
-                                            style={{ objectFit: fotcareImages[currentFotcareImageIndex].endsWith('logo.jpg') ? 'contain' : 'cover' }}
-                                        />
-                                    </motion.div>
-                                </AnimatePresence>
+                                <div className={styles.fotcareCarousel}>
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={currentFotcareImageIndex}
+                                            initial={{ opacity: 0 }}
+                                            animate={{ opacity: 1 }}
+                                            exit={{ opacity: 0 }}
+                                            transition={{ duration: 1 }}
+                                            style={{ position: 'absolute', width: '100%', height: '100%' }}
+                                        >
+                                            <Image
+                                                src={fotcareImages[currentFotcareImageIndex]}
+                                                alt="FOT Care"
+                                                fill
+                                                style={{ objectFit: fotcareImages[currentFotcareImageIndex].endsWith('logo.jpg') ? 'contain' : 'cover' }}
+                                            />
+                                        </motion.div>
+                                    </AnimatePresence>
+                                </div>
+                                <Image src={fotcareImages[0]} alt="FOT Care logo" fill sizes="100vw" className={styles.fotcareMobileLogo} />
                             </div>
+                        </div>
+
+                        <div className={`${styles.imageFrame} ${styles.fotcarePhoto}`}>
+                            <Image src={fotcareImages[1]} alt="Flight ticket and stethoscope" fill sizes="100vw" style={{ objectFit: 'cover' }} />
                         </div>
                     </div>
 

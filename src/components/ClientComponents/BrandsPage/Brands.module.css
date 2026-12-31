@@ -691,7 +691,21 @@
     background: #102342;
 }
 
-/* Stacked layout: centred reading column; FOT Care also shows its picture first */
+.fotcareCarousel {
+    position: absolute;
+    inset: 0;
+}
+
+.fotcareMobileLogo {
+    display: none;
+    object-fit: contain;
+}
+
+.fotcarePhoto {
+    display: none;
+}
+
+/* Stacked layout: centred reading column; FOT Care shows its logo first and its photo last */
 @media (max-width: 900px) {
     .brandHeader {
         margin-bottom: 2rem;
@@ -710,6 +724,21 @@
     .fotcareFrame {
         height: auto;
         aspect-ratio: 4 / 3;
+    }
+
+    .fotcareCarousel {
+        display: none;
+    }
+
+    .fotcareMobileLogo {
+        display: block;
+    }
+
+    .fotcarePhoto {
+        display: block;
+        max-width: 640px;
+        height: auto;
+        aspect-ratio: 1303 / 1207;
     }
 
     .brandText {
