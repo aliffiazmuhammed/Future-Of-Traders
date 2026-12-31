@@ -759,3 +759,29 @@
         font-size: 1rem;
     }
 }
+
+/* Phones: founders in one swipeable row, with the next card peeking in */
+@media (max-width: 768px) {
+    .teamGrid {
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        /* Reach the screen edges despite the section padding */
+        margin: 0 -1rem;
+        padding: 0 1rem;
+        scroll-padding-inline: 1rem;
+    }
+
+    .teamGrid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .teamCard {
+        flex: 0 0 78%;
+        max-width: 320px;
+        scroll-snap-align: start;
+    }
+}
