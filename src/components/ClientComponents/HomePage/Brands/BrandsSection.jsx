@@ -7,7 +7,7 @@ import styles from "./BrandsSection.module.css";
 import Link from "next/link";
 
 import asmakLogo from "../../../../../public/Asmak new logo bg.png";
-import fotmatLogo from "../../../../../public/fotmatt.png";
+import fotfixLogo from "../../../../../public/fotfix-logo.png";
 import standbyLogo from "../../../../../public/Standby Hub logo bg.png";
 import fotcareLogo from "../../../../../public/fotcare/fotcare-logo.png";
 
@@ -23,7 +23,7 @@ const brands = [
     {
         id: "auto",
         name: "FOT FIX",
-        src: fotmatLogo,
+        src: fotfixLogo,
         brief: "Premium automotive accessories designed for durability and style. Elevate your drive with precision-crafted carmats."
     },
     {
@@ -104,7 +104,7 @@ const BrandsSection = () => {
                                         alt={brand.name}
                                         fill
                                         placeholder="blur"
-                                        className={brand.id === 'dining' ? styles.largeLogo : ''}
+                                        className={brand.id === 'dining' ? styles.largeLogo : brand.id === 'auto' ? styles.wideLogo : ''}
                                         style={{
                                             objectFit: 'contain'
                                         }}

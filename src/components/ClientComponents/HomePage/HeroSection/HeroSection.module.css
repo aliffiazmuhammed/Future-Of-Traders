@@ -54,6 +54,11 @@
 
 
 
+/* Wide, short wordmarks need more width to stay readable */
+.wordmarkWrapper {
+    width: 300px;
+}
+
 /* .logoWrapper:hover {
     transform: scale(1.1);
 } */
@@ -77,5 +82,9 @@
     .logoWrapper {
         width: 140px;
         height: 80px;
+    }
+
+    .wordmarkWrapper {
+        width: 220px;
     }
 }

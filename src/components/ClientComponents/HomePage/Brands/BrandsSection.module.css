@@ -171,6 +171,10 @@
     /* Make Asmak bigger on desktop */
 }
 
+.wideLogo {
+    transform: scale(1.6);
+}
+
 .brandName {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.8rem;
@@ -260,5 +264,9 @@
     .largeLogo {
         transform: scale(1.1);
         /* Reset for mobile */
+    }
+
+    .wideLogo {
+        transform: scale(1.05);
     }
 }
