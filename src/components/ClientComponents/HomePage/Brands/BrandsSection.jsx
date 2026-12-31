@@ -7,7 +7,7 @@ import styles from "./BrandsSection.module.css";
 import Link from "next/link";
 
 import asmakLogo from "../../../../../public/Asmak new logo bg.png";
-import fotfixLogo from "../../../../../public/fotfix-logo.png";
+import fotfixLogo from "../../../../../public/fotfix-wordmark.png";
 import standbyLogo from "../../../../../public/Standby Hub logo bg.png";
 import fotcareLogo from "../../../../../public/fotcare/fotcare-logo.png";
 
@@ -22,7 +22,7 @@ const brands = [
     },
     {
         id: "auto",
-        name: "FOT FIX",
+        name: "FOTFIX",
         src: fotfixLogo,
         brief: "Premium automotive accessories designed for durability and style. Elevate your drive with precision-crafted carmats."
     },

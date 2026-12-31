@@ -36,7 +36,7 @@ const HeroSection = ({ startAnimation = false }) => {
                     <Image src="/Asmak new logo bg.png" alt="Asmak" fill style={{ objectFit: 'contain' }} />
                 </div>
                 <div className={`${styles.logoWrapper} ${styles.wordmarkWrapper}`}>
-                    <Image src="/fotfix-logo.png" alt="FOT FIX" fill style={{ objectFit: 'contain' }} />
+                    <Image src="/fotfix-wordmark.png" alt="FOTFIX" fill style={{ objectFit: 'contain' }} />
                 </div>
                 <div className={styles.logoWrapper}>
                     <Image src="/Standby Hub logo bg.png" alt="Standby Hub" fill style={{ objectFit: 'contain' }} />

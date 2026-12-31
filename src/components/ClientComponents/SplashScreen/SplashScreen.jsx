@@ -20,7 +20,7 @@ export default function SplashScreen({ onFinish }) {
         // Heavy images to preload
         const heavyImages = [
             "/Asmak new logo bg.png",
-            "/fotfix-logo.png",
+            "/fotfix-wordmark.png",
             "/Standby Hub logo bg.png",
             "/bg_dark_fusion_trinity.png",
             "/pixabay_oldtimer.jpg",

@@ -36,7 +36,7 @@ const Footer = () => {
                         <h3 className={styles.colTitle}>Our Brands</h3>
                         <ul className={styles.linkList}>
                             <li><Link href="/brands#asmak">Asmak</Link></li>
-                            <li><Link href="/brands#fot-fix">FOT FIX</Link></li>
+                            <li><Link href="/brands#fot-fix">FOTFIX</Link></li>
                             <li><Link href="/brands#standby-hub">Standby Hub</Link></li>
                             <li><Link href="/brands#fot-care">FOT Care</Link></li>
                         </ul>

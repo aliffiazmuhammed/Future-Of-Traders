@@ -8,6 +8,8 @@ import styles from "./GallerySection.module.css";
 const galleryItems = [
     { src: "/spareparts3.png", title: "Spare Parts" },
     { src: "/grilled-scallops.jpg", title: "Grilled Scallops" },
+
+    { src: "/travel-gallery.jpg", title: "Medical Tourism" },
     { src: "/carmat2.png", title: "Carmat" },
     { src: "/shrimp.jpg", title: "Shrimp" },
     { src: "/carmat3.png", title: "Carmat" }

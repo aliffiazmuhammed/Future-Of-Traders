@@ -163,7 +163,7 @@ export default function BrandsClient() {
         const i = setInterval(() => {
             setCurrentFotmatImageIndex((prev) => {
                 const nextIndex = (prev + 1) % fotmatImages.length;
-                console.log("FOT FIX Slideshow: Switching to index", nextIndex, "Image:", fotmatImages[nextIndex]);
+                console.log("FOTFIX Slideshow: Switching to index", nextIndex, "Image:", fotmatImages[nextIndex]);
                 return nextIndex;
             });
         }, 4000);
@@ -190,7 +190,7 @@ export default function BrandsClient() {
             >
 
                 <motion.div className={styles.gridItem} variants={imageVariants}>
-                    <Image src="/travel.jpg" alt="FOT FIX" fill style={{ objectFit: 'cover' }} priority />
+                    <Image src="/travel.jpg" alt="FOTFIX" fill style={{ objectFit: 'cover' }} priority />
                 </motion.div>
                 <motion.div className={styles.gridItem} variants={imageVariants}>
                     <Image src="/carmat n.png" alt="Asmak" fill style={{ objectFit: 'cover' }} priority />
@@ -202,7 +202,7 @@ export default function BrandsClient() {
                 <motion.div className={styles.heroHeading} variants={textContainerVariants}>
                     <motion.h1 style={{ color: "#D4AF37" }} variants={textItemVariants}>FUTURE OF TRADERS</motion.h1>
                     <motion.p variants={textItemVariants}>
-                        Future of Traders (FOT), rooted in the heart of <strong>Saudi Arabia</strong>, stands at the forefront of diverse excellence, bridging the gap between premium tradition and modern innovation. From the precision engineering of <strong>FOT FIX</strong> automotive accessories to the fresh culinary delights of <strong>Asmak</strong> seafood and the reliable durability of <strong>Standby Hub</strong> spare parts and the trusted healthcare connections of <strong>FOT Care</strong>, we are dedicated to setting new benchmarks in quality.
+                        Future of Traders (FOT), rooted in the heart of <strong>Saudi Arabia</strong>, stands at the forefront of diverse excellence, bridging the gap between premium tradition and modern innovation. From the precision engineering of <strong>FOTFIX</strong> automotive accessories to the fresh culinary delights of <strong>Asmak</strong> seafood and the reliable durability of <strong>Standby Hub</strong> spare parts and the trusted healthcare connections of <strong>FOT Care</strong>, we are dedicated to setting new benchmarks in quality.
                         <br /><br />
                         Experience the seamless synergy of our world-class brands.
                     </motion.p>
@@ -234,7 +234,7 @@ export default function BrandsClient() {
                         <Image src="/spareparts n1.png" alt="StandBy Hub" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
 
-                    {/* Card 2: FOT FIX */}
+                    {/* Card 2: FOTFIX */}
                     <motion.div
                         className={styles.stackCard}
                         style={{
@@ -246,7 +246,7 @@ export default function BrandsClient() {
                         onClick={() => handleStackClick('fotmat', scrollToFotmat)}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <Image src="/carmat n.png" alt="FOT FIX" fill style={{ objectFit: 'cover' }} />
+                        <Image src="/carmat n.png" alt="FOTFIX" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
 
                     {/* Card 3: Asmak */}
@@ -394,7 +394,7 @@ export default function BrandsClient() {
                 </motion.div>
             </div>
 
-            {/* FOT FIX Showcase Section */}
+            {/* FOTFIX Showcase Section */}
             <div id="fot-fix" ref={fotmatRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -404,7 +404,7 @@ export default function BrandsClient() {
                     className={styles.premiumShowcase}
                 >
                     <header className={styles.brandHeader}>
-                        <h2 className={styles.brandTitleLarge}>FOT FIX</h2>
+                        <h2 className={styles.brandTitleLarge}>FOTFIX</h2>
                         <p className={styles.brandEyebrow}>Automotive Essentials</p>
                         <p className={styles.brandTagline}>Precision. Refined</p>
                     </header>
@@ -412,10 +412,10 @@ export default function BrandsClient() {
                     <div className={styles.showcaseContent}>
                         <div className={`${styles.showcaseText} ${styles.brandText}`}>
                             {[
-                                "FOT FIX, a division of FOT Group, is dedicated to delivering quality automotive essentials with a commitment to precision, performance, and reliability.",
+                                "FOTFIX, a division of FOT Group, is dedicated to delivering quality automotive essentials with a commitment to precision, performance, and reliability.",
                                 "From engine oils and filters to automotive mats and essential vehicle components, we offer thoughtfully selected solutions designed to meet the demands of modern mobility.",
-                                "Built on trust and driven by excellence, FOT FIX strives to set a higher standard in automotive essentials.",
-                                "FOT FIX — Precision. Refined"
+                                "Built on trust and driven by excellence, FOTFIX strives to set a higher standard in automotive essentials.",
+                                "FOTFIX — Precision. Refined"
                             ].map((text, i) => (
                                 <motion.p
                                     key={i}
@@ -426,7 +426,7 @@ export default function BrandsClient() {
                                     initial="hidden"
                                     whileInView="visible"
                                     viewport={{ amount: 0.5, once: false }}
-                                    dangerouslySetInnerHTML={{ __html: text.replace("FOT FIX", "<strong>FOT FIX</strong>") }}
+                                    dangerouslySetInnerHTML={{ __html: text.replace("FOTFIX", "<strong>FOTFIX</strong>") }}
                                 />
                             ))}
                         </div>
@@ -444,7 +444,7 @@ export default function BrandsClient() {
                                     >
                                         <Image
                                             src={fotmatImages[currentFotmatImageIndex]}
-                                            alt="FOT FIX Premium Mats"
+                                            alt="FOTFIX Premium Mats"
                                             fill
                                             style={{ objectFit: 'cover' }}
                                         />
