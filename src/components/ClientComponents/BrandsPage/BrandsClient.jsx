@@ -25,6 +25,18 @@ const standbyImages = [
     "/parts3.png"
 ];
 
+const fotcareImages = [
+    "/fotcare/logo.jpg",
+    "/travel.jpg"
+];
+
+const fotcareTeam = [
+    { name: "Shefi Abdulkader Kappungal", role: "Operations Director", src: "/fotcare/shefi.jpg" },
+    { name: "Muhammed Nisar K", role: "Sales and Marketing Director", src: "/fotcare/nisar.jpg" },
+    { name: "Dr. Muhammad Ali", role: "Medical Relation Director", src: "/fotcare/muhammad-ali.jpg" },
+    { name: "Abdulkader Kappungal", role: "Marketing Head, India", src: "/fotcare/abdulkader.jpg" }
+];
+
 const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -112,6 +124,15 @@ export default function BrandsClient() {
     const scrollToFotmat = () => fotmatRef.current?.scrollIntoView({ behavior: 'smooth' });
     const scrollToAsmak = () => asmakRef.current?.scrollIntoView({ behavior: 'smooth' });
     const scrollToStandby = () => standbyRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const fotcareRef = useRef(null);
+    const scrollToFotcare = () => fotcareRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const [currentFotcareImageIndex, setCurrentFotcareImageIndex] = useState(0);
+    useEffect(() => {
+        const i = setInterval(() => {
+            setCurrentFotcareImageIndex((prev) => (prev + 1) % fotcareImages.length);
+        }, 4000);
+        return () => clearInterval(i);
+    }, []);
 
     // Stack Interaction Logic (Mobile/Tap)
     const [activeStackCard, setActiveStackCard] = useState(null);
@@ -142,7 +163,7 @@ export default function BrandsClient() {
         const i = setInterval(() => {
             setCurrentFotmatImageIndex((prev) => {
                 const nextIndex = (prev + 1) % fotmatImages.length;
-                console.log("FOTMAT Slideshow: Switching to index", nextIndex, "Image:", fotmatImages[nextIndex]);
+                console.log("FOT FIX Slideshow: Switching to index", nextIndex, "Image:", fotmatImages[nextIndex]);
                 return nextIndex;
             });
         }, 4000);
@@ -169,7 +190,7 @@ export default function BrandsClient() {
             >
 
                 <motion.div className={styles.gridItem} variants={imageVariants}>
-                    <Image src="https://cdn.pixabay.com/photo/2024/09/20/13/27/ai-generated-9061481_1280.png" alt="FOTMAT" fill style={{ objectFit: 'cover' }} priority />
+                    <Image src="/travel.jpg" alt="FOT FIX" fill style={{ objectFit: 'cover' }} priority />
                 </motion.div>
                 <motion.div className={styles.gridItem} variants={imageVariants}>
                     <Image src="/carmat n.png" alt="Asmak" fill style={{ objectFit: 'cover' }} priority />
@@ -181,7 +202,7 @@ export default function BrandsClient() {
                 <motion.div className={styles.heroHeading} variants={textContainerVariants}>
                     <motion.h1 style={{ color: "#D4AF37" }} variants={textItemVariants}>FUTURE OF TRADERS</motion.h1>
                     <motion.p variants={textItemVariants}>
-                        Future of Traders (FOT), rooted in the heart of <strong>Saudi Arabia</strong>, stands at the forefront of diverse excellence, bridging the gap between premium tradition and modern innovation. From the precision engineering of <strong>FOTMAT</strong> automotive accessories to the fresh culinary delights of <strong>Asmak</strong> seafood and the reliable durability of <strong>Standby Hub</strong> spare parts, we are dedicated to setting new benchmarks in quality.
+                        Future of Traders (FOT), rooted in the heart of <strong>Saudi Arabia</strong>, stands at the forefront of diverse excellence, bridging the gap between premium tradition and modern innovation. From the precision engineering of <strong>FOT FIX</strong> automotive accessories to the fresh culinary delights of <strong>Asmak</strong> seafood and the reliable durability of <strong>Standby Hub</strong> spare parts and the trusted healthcare connections of <strong>FOT Care</strong>, we are dedicated to setting new benchmarks in quality.
                         <br /><br />
                         Experience the seamless synergy of our world-class brands.
                     </motion.p>
@@ -213,7 +234,7 @@ export default function BrandsClient() {
                         <Image src="/spareparts n1.png" alt="StandBy Hub" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
 
-                    {/* Card 2: FotMat */}
+                    {/* Card 2: FOT FIX */}
                     <motion.div
                         className={styles.stackCard}
                         style={{
@@ -225,7 +246,7 @@ export default function BrandsClient() {
                         onClick={() => handleStackClick('fotmat', scrollToFotmat)}
                         whileTap={{ scale: 0.95 }}
                     >
-                        <Image src="/carmat n.png" alt="FotMat" fill style={{ objectFit: 'cover' }} />
+                        <Image src="/carmat n.png" alt="FOT FIX" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
 
                     {/* Card 3: Asmak */}
@@ -242,9 +263,14 @@ export default function BrandsClient() {
                         <Image src="https://cdn.pixabay.com/photo/2020/03/21/04/00/shrimp-4952607_1280.jpg" alt="Asmak" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
 
-                    {/* Card 4: Standby Hub (Extra) */}
-                    <motion.div className={styles.stackCard} style={{ y: yCard4, opacity: oCard4, zIndex: 4 }} onClick={scrollToAsmak}>
-                        <Image src="https://cdn.pixabay.com/photo/2024/09/20/13/27/ai-generated-9061481_1280.png" alt="Standby Hub" fill style={{ objectFit: 'cover' }} />
+                    {/* Card 4: FOT Care */}
+                    <motion.div
+                        className={styles.stackCard}
+                        style={{ y: yCard4, opacity: oCard4, zIndex: activeStackCard === 'fotcare' ? 100 : 4 }}
+                        onClick={() => handleStackClick('fotcare', scrollToFotcare)}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        <Image src="/fotcare/logo.jpg" alt="FOT Care" fill style={{ objectFit: 'cover' }} />
                     </motion.div>
                 </div>
             </div>
@@ -368,7 +394,7 @@ export default function BrandsClient() {
                 </motion.div>
             </div>
 
-            {/* FOTMAT Showcase Section */}
+            {/* FOT FIX Showcase Section */}
             <div ref={fotmatRef} className={styles.brandShowcase}>
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
@@ -377,16 +403,17 @@ export default function BrandsClient() {
                     transition={{ duration: 0.8 }}
                     className={styles.premiumShowcase}
                 >
-                    <h2 className={styles.brandTitleLarge}>FOTMAT</h2>
+                    <h2 className={styles.brandTitleLarge}>FOT FIX</h2>
+                    <p style={{ letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '-0.5rem' }}>Automotive Essentials</p>
+                    <p style={{ fontStyle: 'italic', fontSize: '1.25rem' }}>Precision. Refined</p>
 
                     <div className={styles.showcaseContent}>
                         <div className={styles.showcaseText}>
                             {[
-                                "FOTMAT is a premium automotive mat brand crafted for those who expect excellence in every detail of their drive. We specialize in high-quality TPE car mats that combine precision engineering, refined aesthetics, and long-lasting protection.",
-                                "Every FOTMAT is designed to fit seamlessly, enhancing both comfort and cleanliness without compromising on style.",
-                                "Rooted in a philosophy of understated luxury, FOTMAT focuses on durability, functionality, and modern elegance. Our products are built to withstand daily use while maintaining a premium look and feel, ensuring your vehicle interior remains protected and elevated at all times.",
-                                "At FOTMAT, we believe true luxury is not loud—it is felt in the comfort beneath your feet and the confidence in every journey.",
-                                "Founded by Shefi Kappungal in December 2025, Fotmat is built for those who expect elegance in every drive."
+                                "FOT FIX, a division of FOT Group, is dedicated to delivering quality automotive essentials with a commitment to precision, performance, and reliability.",
+                                "From engine oils and filters to automotive mats and essential vehicle components, we offer thoughtfully selected solutions designed to meet the demands of modern mobility.",
+                                "Built on trust and driven by excellence, FOT FIX strives to set a higher standard in automotive essentials.",
+                                "FOT FIX — Precision. Refined"
                             ].map((text, i) => (
                                 <motion.p
                                     key={i}
@@ -397,7 +424,7 @@ export default function BrandsClient() {
                                     initial="hidden"
                                     whileInView="visible"
                                     viewport={{ amount: 0.5, once: false }}
-                                    dangerouslySetInnerHTML={{ __html: text.replace("FOTMAT", "<strong>FOTMAT</strong>") }}
+                                    dangerouslySetInnerHTML={{ __html: text.replace("FOT FIX", "<strong>FOT FIX</strong>") }}
                                 />
                             ))}
                         </div>
@@ -415,7 +442,7 @@ export default function BrandsClient() {
                                     >
                                         <Image
                                             src={fotmatImages[currentFotmatImageIndex]}
-                                            alt="FOTMAT Premium Mats"
+                                            alt="FOT FIX Premium Mats"
                                             fill
                                             style={{ objectFit: 'cover' }}
                                         />
@@ -518,6 +545,88 @@ export default function BrandsClient() {
                         </div>
                     </motion.div>
 
+                </motion.div>
+            </div>
+
+            {/* FOT Care Showcase Section */}
+            <div ref={fotcareRef} className={styles.brandShowcase}>
+                <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ amount: 0.1 }}
+                    transition={{ duration: 0.8 }}
+                    className={styles.premiumShowcase}
+                >
+                    <h2 className={styles.brandTitleLarge}>FOT CARE</h2>
+                    <p style={{ letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: '-0.5rem' }}>Care Beyond Borders</p>
+                    <p style={{ fontStyle: 'italic', fontSize: '1.25rem' }}>A Trusted Connection to Exceptional Healthcare.</p>
+
+                    <div className={styles.showcaseContent}>
+                        <div className={styles.showcaseText}>
+                            {[
+                                "At FOT Care, we believe that access to quality healthcare begins with the right connection.",
+                                "As a distinguished medical tourism and healthcare facilitation division of FOT Group, we are committed to connecting individuals and families with reputed hospitals, accomplished medical specialists, and trusted healthcare institutions across India.",
+                                "With a philosophy rooted in trust, discretion, and personalized care, we strive to redefine the healthcare journey through seamless coordination and thoughtful assistance. From identifying appropriate medical institutions to facilitating essential arrangements, every interaction is guided by our commitment to professionalism, transparency, and the well-being of those we serve.",
+                                "We recognize that seeking healthcare beyond borders is a deeply personal journey. It requires more than coordination — it demands understanding, confidence, and a dependable partner. At FOT Care, we aspire to be that connection, bringing people closer to the healthcare expertise they seek while ensuring a more informed, comfortable, and reassuring experience.",
+                                "Our vision extends beyond geographical boundaries. It is built upon meaningful relationships, enduring trust, and the belief that the journey to better healthcare should be guided by clarity and compassion.",
+                                "FOT Care — Care Beyond Borders. We Connect."
+                            ].map((text, i) => (
+                                <motion.p
+                                    key={i}
+                                    variants={{
+                                        hidden: { opacity: 0, x: i % 2 === 0 ? -50 : 50 },
+                                        visible: { opacity: 1, x: 0, transition: { duration: 0.8, delay: i * 0.2 } }
+                                    }}
+                                    initial="hidden"
+                                    whileInView="visible"
+                                    viewport={{ amount: 0.5, once: false }}
+                                    dangerouslySetInnerHTML={{ __html: text.replace("FOT Care", "<strong>FOT Care</strong>") }}
+                                />
+                            ))}
+                        </div>
+
+                        <div className={styles.showcaseImage}>
+                            <div className={styles.imageFrame}>
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={currentFotcareImageIndex}
+                                        initial={{ opacity: 0 }}
+                                        animate={{ opacity: 1 }}
+                                        exit={{ opacity: 0 }}
+                                        transition={{ duration: 1 }}
+                                        style={{ position: 'absolute', width: '100%', height: '100%' }}
+                                    >
+                                        <Image
+                                            src={fotcareImages[currentFotcareImageIndex]}
+                                            alt="FOT Care"
+                                            fill
+                                            style={{ objectFit: 'cover' }}
+                                        />
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+                        </div>
+                    </div>
+
+                    <motion.div
+                        className={styles.teamSection}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ amount: 0.2, once: false }}
+                        transition={{ duration: 0.8 }}
+                    >
+                        <h3>Founders</h3>
+                        <div className={styles.teamGrid}>
+                            {fotcareTeam.map((m) => (
+                                <div key={m.name} className={styles.teamCard}>
+                                    <div className={styles.teamImg}>
+                                        <Image src={m.src} alt={m.name} fill style={{ objectFit: 'cover', objectPosition: 'top' }} />
+                                    </div>
+                                    <p className={styles.imgCaption}>{m.role}<br /><strong>{m.name}</strong></p>
+                                </div>
+                            ))}
+                        </div>
+                    </motion.div>
                 </motion.div>
             </div>
         </div >

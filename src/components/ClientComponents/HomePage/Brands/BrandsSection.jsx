@@ -21,7 +21,7 @@ const brands = [
     },
     {
         id: "auto",
-        name: "FOTMAT",
+        name: "FOT FIX",
         src: fotmatLogo,
         brief: "Premium automotive accessories designed for durability and style. Elevate your drive with precision-crafted carmats."
     },

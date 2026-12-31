@@ -609,3 +609,49 @@
         height: 200px;
     }
 }
+/* FOT Care leadership */
+.teamSection {
+    margin-top: 4rem;
+    text-align: center;
+}
+
+.teamSection h3 {
+    color: #D4AF37;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+.teamGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.teamCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.teamImg {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #D4AF37;
+}
+
+@media (max-width: 1024px) {
+    .teamGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    .teamGrid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -72,7 +72,7 @@ export default function AboutPage() {
                         </HoverScale>
                     </FadeIn>
 
-                    {/* FOTMAT */}
+                    {/* FOT FIX */}
                     <FadeIn delay={0.4}>
                         <HoverScale scale={1.02}>
                             <section style={{
@@ -82,14 +82,14 @@ export default function AboutPage() {
                                 border: "1px solid rgba(212, 175, 55, 0.2)"
                             }}>
                                 <div style={{ borderLeft: "4px solid #D4AF37", paddingLeft: "1.5rem", marginBottom: "1.5rem" }}>
-                                    <h2 style={{ fontSize: "2.5rem", marginBottom: "0.5rem", color: "#fff", fontFamily: "'Playfair Display', serif" }}>FOTMAT</h2>
+                                    <h2 style={{ fontSize: "2.5rem", marginBottom: "0.5rem", color: "#fff", fontFamily: "'Playfair Display', serif" }}>FOT FIX</h2>
                                     <p style={{ color: "#D94D4D", fontWeight: "600", letterSpacing: "2px", fontSize: "0.9rem" }}>
                                         PREMIUM AUTOMOTIVE MATS
                                     </p>
                                 </div>
 
                                 <p style={{ color: "#ccc", lineHeight: "1.8", marginBottom: "1.5rem", fontSize: "1.1rem" }}>
-                                    Crafted for those who expect excellence in every detail. FOTMAT specializes in high-quality TPE car mats that combine precision engineering, refined aesthetics, and long-lasting protection.
+                                    FOT FIX, a division of FOT Group, delivers quality automotive essentials — from engine oils and filters to automotive mats and essential vehicle components — with a commitment to precision, performance, and reliability.
                                 </p>
 
                                 <div style={{ background: "rgba(0,0,0,0.3)", padding: "1.5rem", borderRadius: "8px", borderLeft: "2px solid #D94D4D" }}>
