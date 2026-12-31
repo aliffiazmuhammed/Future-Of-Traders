@@ -9,6 +9,7 @@ import Link from "next/link";
 import asmakLogo from "../../../../../public/Asmak new logo bg.png";
 import fotmatLogo from "../../../../../public/fotmatt.png";
 import standbyLogo from "../../../../../public/Standby Hub logo bg.png";
+import fotcareLogo from "../../../../../public/fotcare/fotcare-logo.png";
 
 // Brand Data
 const brands = [
@@ -30,6 +31,12 @@ const brands = [
         name: "Standby Hub",
         src: standbyLogo,
         brief: "Your trusted source for high-quality spare parts and accessories. Reliability meets innovation at Standby Hub."
+    },
+    {
+        id: "care",
+        name: "FOT Care",
+        src: fotcareLogo,
+        brief: "Care beyond borders. Connecting individuals and families with trusted hospitals and medical specialists across India."
     }
 ];
 

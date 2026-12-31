@@ -41,6 +41,9 @@ const HeroSection = ({ startAnimation = false }) => {
                 <div className={styles.logoWrapper}>
                     <Image src="/Standby Hub logo bg.png" alt="Standby Hub" fill style={{ objectFit: 'contain' }} />
                 </div>
+                <div className={styles.logoWrapper}>
+                    <Image src="/fotcare/fotcare-logo.png" alt="FOT Care" fill style={{ objectFit: 'contain' }} />
+                </div>
             </motion.div>
         </div>
     );
