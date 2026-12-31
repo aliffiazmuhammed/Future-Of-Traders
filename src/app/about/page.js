@@ -97,7 +97,7 @@ export default function AboutPage() {
                                         "True luxury is not loud—it is felt in the comfort beneath your feet and the confidence in every journey."
                                     </p>
                                     <p style={{ fontSize: "0.85rem", color: "#888" }}>
-                                        — Founder: Shefi Kapungal
+                                        — Founder: Shefi Kappungal
                                     </p>
                                 </div>
                             </section>
@@ -132,6 +132,29 @@ export default function AboutPage() {
                                         — Founder: Saleh Kappungal
                                     </p>
                                 </div>
+                            </section>
+                        </HoverScale>
+                    </FadeIn>
+
+                    {/* FOT CARE */}
+                    <FadeIn delay={0.6}>
+                        <HoverScale scale={1.02}>
+                            <section style={{
+                                background: "rgba(255,255,255,0.03)",
+                                padding: "2rem",
+                                borderRadius: "12px",
+                                border: "1px solid rgba(212, 175, 55, 0.2)"
+                            }}>
+                                <div style={{ borderLeft: "4px solid #D4AF37", paddingLeft: "1.5rem", marginBottom: "1.5rem" }}>
+                                    <h2 style={{ fontSize: "2.5rem", marginBottom: "0.5rem", color: "#fff", fontFamily: "'Playfair Display', serif" }}>FOT Care</h2>
+                                    <p style={{ color: "#D94D4D", fontWeight: "600", letterSpacing: "2px", fontSize: "0.9rem" }}>
+                                        MEDICAL TOURISM & HEALTHCARE FACILITATION
+                                    </p>
+                                </div>
+
+                                <p style={{ color: "#ccc", lineHeight: "1.8", fontSize: "1.1rem" }}>
+                                    FOT Care, the medical tourism and healthcare facilitation division of FOT Group, connects individuals and families with reputed hospitals, accomplished medical specialists, and trusted healthcare institutions across India.
+                                </p>
                             </section>
                         </HoverScale>
                     </FadeIn>
