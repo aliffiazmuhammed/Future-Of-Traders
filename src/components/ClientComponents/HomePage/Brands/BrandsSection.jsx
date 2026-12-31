@@ -83,7 +83,7 @@ const BrandsSection = () => {
                 </div>
 
                 {/* Cards Row */}
-                <div className={styles.cardsContainer}>
+                <motion.div layoutScroll className={styles.cardsContainer}>
                     {brands.map((brand) => (
                         <motion.div
                             key={brand.id}
@@ -93,7 +93,7 @@ const BrandsSection = () => {
                             onTap={() => setActiveId(activeId === brand.id ? null : brand.id)}
                             initial={{ y: 50, opacity: 0 }}
                             whileInView={{ y: 0, opacity: 1 }}
-                            viewport={{ amount: 0.2 }}
+                            viewport={{ amount: 0.1 }}
                             transition={{ duration: 0.6 }}
                             layout
                         >
@@ -128,7 +128,7 @@ const BrandsSection = () => {
                             </AnimatePresence>
                         </motion.div>
                     ))}
-                </div>
+                </motion.div>
 
                 {/* CTA Button */}
                 <motion.button

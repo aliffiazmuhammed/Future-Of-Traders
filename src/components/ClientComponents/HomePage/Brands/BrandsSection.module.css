@@ -270,3 +270,57 @@
         transform: scale(1.05);
     }
 }
+
+/* Phones: one wide card at a time, swiped sideways, with the next one peeking in */
+@media (max-width: 768px) {
+    .cardsContainer {
+        justify-content: flex-start;
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        /* Reach the screen edges despite the section padding */
+        width: calc(100% + 10vw);
+        margin: 0 -5vw 40px;
+        padding: 10px 5vw;
+        scroll-padding-inline: 5vw;
+    }
+
+    .cardsContainer::-webkit-scrollbar {
+        display: none;
+    }
+
+    .brandCard {
+        flex: 0 0 75%;
+        min-height: 300px;
+        padding: 20px;
+        scroll-snap-align: start;
+    }
+
+    .rawLogoWrapper {
+        width: 70%;
+        height: 130px;
+    }
+
+    .largeLogo {
+        transform: scale(1.35);
+    }
+
+    .wideLogo {
+        transform: scale(1.3);
+    }
+
+    .detailsContent {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .headingWrapper {
+        margin-bottom: 30px;
+    }
+
+    .mainHeading {
+        margin-bottom: 0;
+    }
+}
